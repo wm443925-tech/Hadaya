@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية نونات - Nona Gifts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -20px;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+            font-size: 20px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Page 1 Styles */
+        .page-1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-1 .title {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 
+                0 0 10px rgba(255,255,255,0.8),
+                0 0 20px rgba(255,105,180,0.8),
+                0 0 30px rgba(255,105,180,0.6),
+                0 0 40px rgba(255,20,147,0.4);
+            margin-bottom: 30px;
+            animation: glow 2s ease-in-out infinite alternate;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,105,180,0.8), 0 0 30px rgba(255,105,180,0.6); }
+            to { text-shadow: 0 0 20px rgba(255,255,255,1), 0 0 30px rgba(255,105,180,1), 0 0 40px rgba(255,20,147,0.8), 0 0 50px rgba(255,20,147,0.6); }
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 
+                0 8px 32px rgba(0,0,0,0.2),
+                inset 0 0 20px rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent 30%);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .message-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .message-box .message-text {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            line-height: 2.2;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+
+        .message-box .message-text .emoji {
+            display: inline-block;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .arrow-down {
+            margin-top: 40px;
+            cursor: pointer;
+            animation: arrowBounce 1.5s ease infinite;
+            transition: transform 0.3s;
+        }
+
+        .arrow-down:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes arrowBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(15px); }
+        }
+
+        .arrow-down svg {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+        }
+
+        /* Page 2 Styles */
+        .page-2 {
+            display: none;
+            min-height: 100vh;
+            padding: 30px 20px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-2-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-2-header h2 {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            margin-bottom: 10px;
+        }
+
+        .page-2-header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 50px;
+            padding: 10px 25px;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gift-box {
+            aspect-ratio: 1;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.3),
+                inset 0 0 20px rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.4),
+                inset 0 0 30px rgba(255,255,255,0.2);
+        }
+
+        .gift-box.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+            filter: grayscale(0.5);
+        }
+
+        .gift-box.locked:hover {
+            transform: none;
+        }
+
+        .gift-box.opened {
+            animation: openGift 0.6s ease;
+        }
+
+        @keyframes openGift {
+            0% { transform: scale(1) rotate(0); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            50% { transform: scale(1.2) rotate(5deg); }
+            75% { transform: scale(1.1) rotate(-3deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        .gift-ribbon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .gift-ribbon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.8);
+            transform: translateY(-50%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .gift-ribbon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 12px;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            transform: translateX(-50%);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            z-index: 3;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+        }
+
+        .gift-number {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 3;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .gift-icon {
+            font-size: 2.5rem;
+            z-index: 1;
+            margin-bottom: 5px;
+        }
+
+        /* Gift Box Colors */
+        .gift-color-1 { background: linear-gradient(135deg, #FF6B6B, #EE5A24); }
+        .gift-color-2 { background: linear-gradient(135deg, #4ECDC4, #44A08D); }
+        .gift-color-3 { background: linear-gradient(135deg, #A29BFE, #6C5CE7); }
+        .gift-color-4 { background: linear-gradient(135deg, #FD79A8, #E84393); }
+        .gift-color-5 { background: linear-gradient(135deg, #FDCB6E, #E17055); }
+        .gift-color-6 { background: linear-gradient(135deg, #00CEC9, #0984E3); }
+        .gift-color-7 { background: linear-gradient(135deg, #FF7675, #D63031); }
+        .gift-color-8 { background: linear-gradient(135deg, #74B9FF, #0984E3); }
+        .gift-color-9 { background: linear-gradient(135deg, #55EFC4, #00B894); }
+        .gift-color-10 { background: linear-gradient(135deg, #FFEAA7, #FDCB6E); }
+        .gift-color-11 { background: linear-gradient(135deg, #DDA0DD, #9370DB); }
+        .gift-color-12 { background: linear-gradient(135deg, #FF6348, #FF4757); }
+        .gift-color-13 { background: linear-gradient(135deg, #2ED573, #1E90FF); }
+        .gift-color-14 { background: linear-gradient(135deg, #FFA502, #FF7F50); }
+        .gift-color-15 { background: linear-gradient(135deg, #70A1FF, #5352ED); }
+        .gift-color-16 { background: linear-gradient(135deg, #FF6B81, #FF4757); }
+        .gift-color-17 { background: linear-gradient(135deg, #7BED9F, #2ED573); }
+        .gift-color-18 { background: linear-gradient(135deg, #Eccc68, #FFA502); }
+        .gift-color-19 { background: linear-gradient(135deg, #FF9FF3, #F368E0); }
+        .gift-color-20 { background: linear-gradient(135deg, #54A0FF, #2E86DE); }
+        .gift-color-21 { background: linear-gradient(135deg, #48DBFB, #0ABDE3); }
+        .gift-color-22 { background: linear-gradient(135deg, #FF9F43, #EE5A24); }
+        .gift-color-23 { background: linear-gradient(135deg, #10AC84, #1DD1A1); }
+        .gift-color-24 { background: linear-gradient(135deg, #5F27CD, #341F97); }
+        .gift-color-25 { background: linear-gradient(135deg, #00D2D3, #01A3A4); }
+        .gift-color-26 { background: linear-gradient(135deg, #FF6B6B, #C44569); }
+        .gift-color-27 { background: linear-gradient(135deg, #F8B500, #F79F1F); }
+        .gift-color-28 { background: linear-gradient(135deg, #A3CB38, #1289A7); }
+        .gift-color-29 { background: linear-gradient(135deg, #D980FA, #8E44AD); }
+        .gift-color-30 { background: linear-gradient(135deg, #B53471, #833471); }
+
+        /* Gift Detail Page */
+        .gift-detail {
+            display: none;
+            min-height: 100vh;
+            padding: 30px 20px 80px;
+            position: relative;
+            z-index: 1;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gift-detail-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gift-detail-card .gift-emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: bounce 1s ease infinite;
+        }
+
+        .gift-detail-card h3 {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .gift-detail-card .detail-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            line-height: 2;
+            color: #fff;
+            margin-bottom: 30px;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+        }
+
+        .video-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF6B6B, #EE5A24);
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .video-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .video-link svg {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .back-to-gifts {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+        }
+
+        .back-to-gifts:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 12px;
+            text-align: center;
+            z-index: 100;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .footer .heart {
+            color: #ff6b6b;
+            animation: heartbeat 1s ease infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Modal for already opened */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content .modal-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-content h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 20px;
+        }
+
+        .modal-close {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: #fff;
+            padding: 10px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .gifts-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .gift-box {
+                border-radius: 15px;
+            }
+            .message-box {
+                padding: 25px 15px;
+            }
+            .gift-detail-card {
+                padding: 25px 15px;
+            }
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkleAnim 1s ease forwards;
+            pointer-events: none;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Page 1: Welcome -->
+    <div class="page-1" id="page1">
+        <h1 class="title">Egypt kda kda</h1>
+
+        <div class="message-box">
+            <div class="message-content">
+                <p class="message-text">
+                    هاي نوناات بحبكم <span class="emoji">🥰</span><br>
+                    انا النهارده حبيت افرحكم واسيب لكل واحد فيكم هديه مميزه ولطيفه وكيوت كده زيو يا قمرات <span class="emoji">✨</span><br>
+                    انتو اضغطو علي السهم ده علشان كل واحد ياخد هديته <span class="emoji">🎁</span><br>
+                    بحبكووووم يا نونات يا عسلات <span class="emoji">💕</span><br>
+                    انتم باي باي <span class="emoji">👋</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="arrow-down" onclick="goToPage2()">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="12" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                <path d="M8 10L12 14L16 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 14L12 18L16 14" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Page 2: Gifts Grid -->
+    <div class="page-2" id="page2">
+        <button class="back-btn" onclick="goToPage1()">← رجوع</button>
+
+        <div class="page-2-header">
+            <h2>🎁 هدايا نونات 🎁</h2>
+            <p>اضغطي على الهدية اللي تعجبك واستمتعي بالمفاجأة!</p>
+        </div>
+
+        <div class="gifts-grid" id="giftsGrid"></div>
+    </div>
+
+    <!-- Gift Detail Page -->
+    <div class="gift-detail" id="giftDetail">
+        <button class="back-btn" onclick="goToPage2()">← رجوع للهدايا</button>
+
+        <div class="gift-detail-card" id="giftDetailCard">
+            <span class="gift-emoji" id="detailEmoji">🎁</span>
+            <h3 id="detailTitle">هدية نونات</h3>
+            <p class="detail-text" id="detailText"></p>
+            <a href="#" class="video-link" id="detailVideo" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                شاهدي الفيديو
+            </a>
+            <br><br>
+            <button class="back-to-gifts" onclick="goToPage2()">← رجوع للهدايا</button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-emoji">😊</div>
+            <h3>يا نونا الجميلة!</h3>
+            <p>انتي اخترتي هديتك بالفعل! <br>لو حابة تشوفي هدايا صحباتك، ممكن تضغطي على أي هدية تانية.</p>
+            <button class="modal-close" onclick="closeModal()">تمام يا حبيبتي! 💕</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Designed by Engineer Wahid Mohamed - بحبكم يا نونات <span class="heart">🥰</span></p>
+    </div>
+
+    <script>
+        // Gift data
+        const gifts = [
+            { id: 1, emoji: "🎁", text: "النهارده جبتلكم هدية صغيرة، لكن فرحتكم عندنا أكبر من أي هدية في الدنيا. دايمًا خليكم مبتسمين ومبسوطين. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 2, emoji: "🌈", text: "كل طفل فيكم نجمة جميلة بتنور الدنيا بضحكتها الحلوة. خلي ضحكتكم دايمًا منورة المكان. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 3, emoji: "🎀", text: "الهدية دي معمولة مخصوص علشان تفرح قلوبكم الجميلة وتخلي يومكم أحلى. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 4, emoji: "🧸", text: "الأطفال الحلوين يستاهلوا كل خير وكل فرحة في الدنيا، والهدية دي جزء بسيط من حبنا ليكم. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 5, emoji: "🌟", text: "أتمنى الهدية دي تدخل السعادة لقلبكم وتخلي يومكم مليان ضحك ولعب وفرح. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 6, emoji: "🎉", text: "أجمل حاجة في الدنيا هي فرحة الأطفال، وعشان كده الهدية دي جاية مخصوص ليكم. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 7, emoji: "🍭", text: "يا رب أيامكم كلها تبقى حلوة زي الحلوى، ومليانة مفاجآت جميلة. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 8, emoji: "🎈", text: "الهدية دي رسالة صغيرة بتقول إنكم مميزين جدًا وغاليين على قلوبنا. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 9, emoji: "🌺", text: "لكل طفل جميل بيحلم ويضحك ويلعب، الهدية دي علشان تزود فرحتك أكتر. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 10, emoji: "🎁", text: "مهما كانت الهدية بسيطة، المهم إنها جاية من القلب علشان تسعدكم. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 11, emoji: "🦋", text: "خلو أحلامكم كبيرة وألوان حياتكم جميلة زي الفراشات الحلوة. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 12, emoji: "🎊", text: "يوم جميل يستاهل هدية جميلة لأجمل أطفال في الدنيا. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 13, emoji: "🍬", text: "ضحكتكم أحلى من ألف هدية، لكن برضو جبنالكم هدية تفرحكم. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 14, emoji: "🌞", text: "صباحكم أو مساكم كله سعادة وفرحة ومرح، والهدية دي هدية حب ليكم. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 15, emoji: "🎠", text: "اللعب والضحك أحلى حاجة في الطفولة، والهدية دي علشان تخلي الفرحة تكمل. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 16, emoji: "⭐", text: "أنتم أبطال صغار وقلوبكم جميلة، تستاهلوا كل خير وفرحة. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 17, emoji: "🎨", text: "زي ما الألوان بتخلي الرسومات جميلة، أنتم بتخلوا الدنيا أجمل بوجودكم. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 18, emoji: "🧁", text: "هدية بسيطة لكن فيها أمنيات كتير بالسعادة والنجاح ليكم. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 19, emoji: "🌻", text: "كل يوم جديد فرصة للعب والضحك وصناعة ذكريات جميلة. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 20, emoji: "🎁", text: "أتمنى الهدية دي تكون سبب في ابتسامة جميلة تفضل معاكم طول اليوم. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 21, emoji: "🐻", text: "للأطفال اللطاف أصحاب القلوب البيضاء، الهدية دي ليكم بكل حب. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 22, emoji: "🎈", text: "خليكم دايمًا مبسوطين وواثقين إنكم مميزين ورائعين. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 23, emoji: "🍀", text: "أتمنى ليكم أيام مليانة حظ جميل وسعادة ما تخلصش. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 24, emoji: "🌸", text: "أجمل الهدايا هي اللي بتطلع من القلب، والهدية دي جاية بكل حب. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 25, emoji: "🎠", text: "استمتعوا بكل لحظة حلوة وخلو ذكرياتكم دايمًا مليانة فرحة. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 26, emoji: "🌟", text: "أنتم سر البهجة في أي مكان، وربنا يديم عليكم الضحكة الحلوة. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 27, emoji: "🎉", text: "الهدية دي علشان أقولكم إنكم أطفال رائعين وتستاهلوا كل خير. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 28, emoji: "🍭", text: "أتمنى تكون المفاجأة دي جميلة وتخليكم أسعد أطفال في الدنيا. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 29, emoji: "🧸", text: "قلوبكم النقية وضحكتكم البريئة أجمل حاجة ممكن نشوفها كل يوم. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" },
+            { id: 30, emoji: "🎁", text: "شكرًا إنكم بتنشروا الفرح والبهجة حواليكم، والهدية دي هدية حب وتقدير ليكم. بحبكم يا نونات 🥰", video: "https://vt.tiktok.com/ZSxoQbQer/" }
+        ];
+
+        // Generate particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const emojis = ['✨', '🌟', '💫', '⭐', '🎀', '🌸', '💕', '🎈', '🍭', '🧸'];
+
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(particle);
+            }
+        }
+
+        // Generate gift boxes
+        function generateGifts() {
+            const grid = document.getElementById('giftsGrid');
+            const openedGift = localStorage.getItem('openedGift');
+
+            gifts.forEach((gift, index) => {
+                const box = document.createElement('div');
+                box.className = `gift-box gift-color-${gift.id}`;
+                box.dataset.id = gift.id;
+
+                const isOpened = openedGift && openedGift == gift.id;
+                const hasOpened = localStorage.getItem('openedGift') !== null;
+
+                if (hasOpened && !isOpened) {
+                    box.classList.add('locked');
+                }
+
+                box.innerHTML = `
+                    <div class="gift-ribbon"></div>
+                    <span class="gift-bow">🎀</span>
+                    <span class="gift-icon">${gift.emoji}</span>
+                    <span class="gift-number">${gift.id}</span>
+                `;
+
+                box.addEventListener('click', () => openGift(gift.id));
+                grid.appendChild(box);
+            });
+        }
+
+        // Navigation
+        function goToPage1() {
+            document.getElementById('page1').style.display = 'flex';
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('giftDetail').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        function goToPage2() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+            document.getElementById('giftDetail').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        function goToGiftDetail() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('giftDetail').style.display = 'flex';
+            window.scrollTo(0, 0);
+        }
+
+        // Open gift
+        function openGift(giftId) {
+            const openedGift = localStorage.getItem('openedGift');
+            const hasOpened = openedGift !== null;
+
+            // If user already opened a gift and trying to open a different one
+            if (hasOpened && openedGift != giftId) {
+                showModal();
+                return;
+            }
+
+            // Mark as opened
+            if (!hasOpened) {
+                localStorage.setItem('openedGift', giftId);
+            }
+
+            const gift = gifts.find(g => g.id === giftId);
+
+            // Update detail page
+            document.getElementById('detailEmoji').textContent = gift.emoji;
+            document.getElementById('detailTitle').textContent = `هدية نونات رقم ${gift.id}`;
+            document.getElementById('detailText').textContent = gift.text;
+            document.getElementById('detailVideo').href = gift.video;
+
+            // Create sparkle effect
+            createSparkles(event);
+
+            // Add animation class
+            const box = document.querySelector(`.gift-box[data-id="${giftId}"]`);
+            if (box) {
+                box.classList.add('opened');
+            }
+
+            // Go to detail after short delay
+            setTimeout(() => {
+                goToGiftDetail();
+            }, 400);
+
+            // Refresh grid to show locked state
+            setTimeout(() => {
+                document.getElementById('giftsGrid').innerHTML = '';
+                generateGifts();
+            }, 500);
+        }
+
+        // Create sparkle effect
+        function createSparkles(event) {
+            if (!event) return;
+            const rect = event.target.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 12; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = centerX + 'px';
+                sparkle.style.top = centerY + 'px';
+                sparkle.style.transform = `rotate(${i * 30}deg) translateX(${Math.random() * 50 + 30}px)`;
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        // Modal
+        function showModal() {
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Close modal on overlay click
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            generateGifts();
+        });
+    </script>
+</body>
+</html>
